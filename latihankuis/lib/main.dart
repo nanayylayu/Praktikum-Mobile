@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-// ignore: unused_import
 import 'login.dart';
 
 void main() {
@@ -64,6 +63,8 @@ class MyApp extends StatelessWidget {
               color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
         ),
       ),
+      // ✅ Menjadikan LoginPage sebagai halaman awal
+      home: const LoginPage(),
     );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home.dart'; // ✅ Pastikan ini ada dan mengimport HomePage yang benar
+import 'home.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -12,13 +12,13 @@ class _LoginPageState extends State<LoginPage> {
   final userC = TextEditingController();
   final passC = TextEditingController();
 
-  // ignore: unused_element
   void _login() {
+    // ✅ Autentikasi: Memastikan field tidak kosong
     if (userC.text.isNotEmpty && passC.text.isNotEmpty) {
+      // ✅ Passing data username & navigasi ke HomePage
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          // Memanggil HomePage dari home.dart yang berisi tombol
           builder: (_) => HomePage(username: userC.text),
         ),
       );
@@ -31,20 +31,55 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    // ... (Sisa kode build LoginPage tetap sama)
+    // ✅ Melengkapi UI LoginPage
     return Scaffold(
       body: Center(
         child: SizedBox(
           width: 320, 
           child: Card(
-            // ...
+            elevation: 10,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
               child: Column(
-                // ... (Elemen-elemen login)
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    "Login",
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 30),
+                  TextFormField(
+                    controller: userC,
+                    decoration: const InputDecoration(
+                      labelText: "Username",
+                      border: OutlineInputBorder(),
+                      prefixIcon: Icon(Icons.person),
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  TextFormField(
+                    controller: passC,
+                    obscureText: true,
+                    decoration: const InputDecoration(
+                      labelText: "Password",
+                      border: OutlineInputBorder(),
+                      prefixIcon: Icon(Icons.lock),
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  ElevatedButton(
+                    onPressed: _login, // Memanggil fungsi login
+                    child: const Text("LOGIN"),
+                  ),
+                ],
               ),
             ),
           ),
         ),
-      );
+      ),
+    );
   }
 }
-

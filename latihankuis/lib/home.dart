@@ -4,6 +4,7 @@ import 'login.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HomePage extends StatelessWidget {
+  // ✅ Menerima data username
   final String username;
   const HomePage({super.key, required this.username});
 
@@ -12,7 +13,6 @@ class HomePage extends StatelessWidget {
     if (await canLaunchUrl(url)) {
       await launchUrl(url);
     } else {
-      // PERBAIKAN: Menambahkan penanganan kesalahan yang lebih baik
       throw Exception('Tidak dapat meluncurkan URL: $url');
     }
   }
@@ -25,6 +25,7 @@ class HomePage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // ✅ Menampilkan data username
             Text(
               "Selamat datang, $username!",
               style: const TextStyle(fontSize: 18),
@@ -32,21 +33,20 @@ class HomePage extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                // Catatan: Pastikan GameGridPage sudah didefinisikan dengan benar
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const VehicleGridPage()),
                 );
               },
-              child: const Text("Lihat Game"),
+              child: const Text("Lihat Mobil"),
             ),
+            // ✅ Tombol Logout
             ElevatedButton(
               onPressed: () {
-                // Catatan: Pastikan LoginPage sudah didefinisikan dengan benar
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (_) => LoginPage()),
-                  (route) => false,
+                  MaterialPageRoute(builder: (_) => const LoginPage()),
+                  (route) => false, // Menghapus semua route sebelumnya
                 );
               },
               child: const Text("Logout"),

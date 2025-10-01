@@ -24,7 +24,8 @@ class VehicleDetailPage extends StatelessWidget {
             Text(vehicle.type,
                 style: const TextStyle(fontSize: 16, color: Colors.grey)),
             const SizedBox(height: 10),
-            Text(vehicle.description, style: const TextStyle(fontSize: 16)),
+            // ✅ Menampilkan description
+            Text(vehicle.description, style: const TextStyle(fontSize: 16)), 
             const SizedBox(height: 10),
             Card(
               margin: const EdgeInsets.symmetric(vertical: 8),
