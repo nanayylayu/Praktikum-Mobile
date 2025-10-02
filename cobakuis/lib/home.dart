@@ -14,7 +14,7 @@ class HomePage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Menampilkan username user yang login (Soal 2)
+            // Menampilkan username user yang login 
             Text(
               "Selamat datang, $username!",
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
